@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberSec RAG</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="scanline"></div>
+  <div class="noise"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-bracket">[</span>
+        CYBERSEC
+        <span class="logo-accent">RAG</span>
+        <span class="logo-bracket">]</span>
+      </div>
+      <div class="header-status">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="header-status-text">connessione...</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- COLONNA SINISTRA: Query -->
+    <section class="panel panel-query">
+      <div class="panel-label">// INTERROGA IL SISTEMA</div>
+
+      <div class="query-box">
+        <div class="input-wrapper">
+          <span class="prompt-symbol">›</span>
+          <textarea
+            id="query-input"
+            placeholder="es. attacchi DDoS contro infrastrutture critiche..."
+            rows="3"
+            autofocus
+          ></textarea>
+        </div>
+
+        <div class="options-row">
+          <label class="toggle-label">
+            <div class="toggle-track">
+              <input type="checkbox" id="llm-toggle" checked>
+              <span class="toggle-thumb"></span>
+            </div>
+            <span>Sintesi LLM</span>
+          </label>
+
+          <div class="limit-control">
+            <span>chunk</span>
+            <select id="limit-select">
+              <option value="5">5</option>
+              <option value="10" selected>10</option>
+              <option value="20">20</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="search-btn" class="btn-primary">
+          <span class="btn-text">ANALIZZA</span>
+          <span class="btn-loader" hidden>▋▋▋</span>
+        </button>
+      </div>
+
+      <!-- Risultato -->
+      <div id="result-area" class="result-area" hidden>
+        <div class="result-meta">
+          <span id="result-chunks"></span>
+          <span id="result-cache"></span>
+        </div>
+        <div id="result-content" class="result-content"></div>
+      </div>
+
+      <div id="error-area" class="error-area" hidden></div>
+    </section>
+
+    <!-- COLONNA DESTRA: Status + Ingestion -->
+    <aside class="panel panel-status">
+
+      <!-- Status sistema -->
+      <div class="panel-label">// STATO SISTEMA</div>
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="stat-pdfs">—</div>
+          <div class="stat-label">PDF indicizzati</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-chunks">—</div>
+          <div class="stat-label">Chunk totali</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-vectors">—</div>
+          <div class="stat-label">Vettori Milvus</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-cache">—</div>
+          <div class="stat-label">Query in cache</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-langs">—</div>
+          <div class="stat-label">Lingue</div>
+        </div>
+      </div>
+      <div class="last-ingested">
+        ultima ingestion: <span id="stat-last">—</span>
+      </div>
+
+      <!-- Ingestion manuale -->
+      <div class="panel-label" style="margin-top: 2rem;">// INGESTION</div>
+      <p class="panel-desc">
+        Processa tutti i PDF nella directory <code>data/pdfs/</code>.
+        I file già presenti vengono saltati automaticamente.
+      </p>
+
+      <button id="ingest-btn" class="btn-secondary">
+        <span class="btn-text">AVVIA INGESTION</span>
+        <span class="btn-loader" hidden>▋▋▋</span>
+      </button>
+
+      <div id="ingest-log" class="ingest-log" hidden></div>
+
+    </aside>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
