@@ -6,3 +6,4 @@ data/pdfs/
 *.egg-info/
 .DS_Store
 notebooks/.ipynb_checkpoints/
+BLUEPRINT.md
